@@ -1,0 +1,55 @@
+<div class="taquilla-page">
+  <div class="taquilla-header">
+    <h1>Taquilla</h1>
+    <p class="subtitle">Busca espectáculos por artista o por fecha</p>
+  </div>
+
+  <div class="search-card">
+    <div class="tabs">
+      <button class="tab" [class.active]="modo === 'artista'" (click)="modo = 'artista'">Por artista</button>
+      <button class="tab" [class.active]="modo === 'fecha'" (click)="modo = 'fecha'">Por fecha</button>
+    </div>
+
+    <div class="search-row" *ngIf="modo === 'artista'">
+      <input
+        type="text"
+        [(ngModel)]="busquedaArtista"
+        placeholder="Nombre del artista..."
+        (keyup.enter)="buscar()"
+      />
+      <button class="btn-buscar" (click)="buscar()" [disabled]="loading">
+        {{ loading ? 'Buscando...' : 'Buscar' }}
+      </button>
+    </div>
+
+    <div class="search-row" *ngIf="modo === 'fecha'">
+      <input
+        type="date"
+        [(ngModel)]="busquedaFecha"
+        (change)="buscar()"
+      />
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div class="resultados" *ngIf="espectaculos.length > 0">
+    <h2>Espectáculos encontrados</h2>
+    <div class="cards-grid">
+      <div class="espectaculo-card" *ngFor="let e of espectaculos" (click)="seleccionar(e)">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <span class="artista">{{ e.artista }}</span>
+          <span class="fecha">{{ e.fecha | date: 'dd MMM yyyy · HH:mm' }}</span>
+          <span class="escenario">📍 {{ e.escenario }}</span>
+        </div>
+        <div class="card-cta">Ver entradas →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="buscado && espectaculos.length === 0 && !loading">
+    <span class="empty-icon">🎭</span>
+    <p>No se encontraron espectáculos.</p>
+  </div>
+</div>

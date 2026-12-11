@@ -1,0 +1,54 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="logo"></div>
+    <h1>Inicio de sesión</h1>
+    <p class="subtitle">Bienvenidos al sistema de Esi Entradas</p>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="prueba@gmail.com"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="field">
+        <label for="pwd">Contraseña</label>
+        <input
+          id="pwd"
+          [type]="showPwd ? 'text' : 'password'"
+          [(ngModel)]="pwd"
+          name="pwd"
+          placeholder="Escribe tu contraseña"
+          required
+          autocomplete="current-password"
+        />
+        <button type="button" class="toggle-pwd" (click)="showPwd = !showPwd">
+          {{ showPwd ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </div>
+      
+      <div class="forgot">
+        <a routerLink="/cuenta/recuperar">¿No recuerdas tu contraseña?</a>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        <span *ngIf="!loading">Iniciar sesión</span>
+        <span *ngIf="loading">Iniciando sesión...</span>
+      </button>
+    </form>
+
+    <p class="switch-auth">
+      ¿Aún no tienes cuenta? <a routerLink="/cuenta/registro">Regístrate aquí</a>
+    </p>
+  </div>
+</div>

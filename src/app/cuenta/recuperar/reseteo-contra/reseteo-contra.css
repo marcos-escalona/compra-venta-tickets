@@ -1,0 +1,150 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  margin: 0;
+}
+
+.auth-card {
+  background-color: #2d2d2d;
+  border-radius: 8px;
+  padding: 30px;
+  width: 100%;
+  max-width: 440px;
+  color: white;
+}
+
+.logo {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 5px;
+  color: #f0c060;
+}
+
+.subtitle {
+  text-align: center;
+  color: #bbbbbb;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.field {
+  margin-bottom: 15px;
+  position: relative;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  background-color: #444444;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 40px 10px 10px;
+  color: white;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: 2px solid #f0c060;
+}
+
+input::placeholder {
+  color: #888888;
+}
+
+.toggle-pwd {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  color: #888888;
+  font-weight: bold;
+}
+
+.toggle-pwd:hover {
+  color: #ffffff;
+}
+
+.pwd-requirements {
+  background-color: #444444;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.req {
+  font-size: 12px;
+  color: #bbbbbb;
+  padding: 3px 0;
+}
+
+.req.ok {
+  color: #008000;
+}
+
+.btn-primary {
+  width: 100%;
+  background-color: #f0c060;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 4px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #dfb050;
+}
+
+.btn-primary:disabled {
+  background-color: #555555;
+  color: #888888;
+  cursor: not-allowed;
+}
+
+.alert {
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.alert-error {
+  background-color: #cc0000;
+  color: white;
+}
+
+.alert-success {
+  background-color: #008000;
+  color: white;
+}
+
+.alert-success a {
+  color: #f0c060;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.alert-success a:hover {
+  text-decoration: underline;
+}

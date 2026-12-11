@@ -1,0 +1,17 @@
+<div class="auth-page">
+    <div class="auth-card">
+        
+        <div class="logo" *ngIf="state === 'ok'">✅</div>
+        <div class="logo" *ngIf="state === 'error'">❌</div>
+
+        <h1 *ngIf="state === 'ok'">¡Cuenta confirmada!</h1>
+        <h1 *ngIf="state === 'error'">Error al confirmar</h1>
+
+        <p class="message">{{ message }}</p>
+
+        <a routerLink="/cuenta/login" class="btn-primary">
+            Iniciar sesión
+        </a>
+        
+    </div>
+</div>

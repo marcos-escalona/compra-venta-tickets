@@ -1,0 +1,86 @@
+<div class="seleccion-page">
+  <div class="seleccion-header">
+    <button class="btn-back" routerLink="/entradas/taquilla">← Volver</button>
+    <div *ngIf="espectaculo" class="info-espectaculo">
+      <h1>{{ espectaculo.artista }}</h1>
+      <p>{{ espectaculo.fecha | date: 'EEEE, dd MMMM yyyy · HH:mm' }}h · 📍 {{ espectaculo.escenario }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+  <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+  <div *ngIf="loading" class="loading-msg">Cargando entradas...</div>
+
+  <div class="main-layout" *ngIf="!loading">
+    <div class="leyenda">
+      <span class="dot disponible"></span> Disponible
+      <span class="dot reservada"></span> Reservada
+      <span class="dot seleccionada"></span> Seleccionada
+      <span class="dot vendida"></span> Vendida
+    </div>
+
+    <div class="panel-seleccion" *ngIf="seleccionadas.length > 0">
+      <h3>Resumen de selección ({{ seleccionadas.length }})</h3>
+      <div class="entrada-seleccionada" *ngFor="let e of seleccionadas">
+        <span>{{ getDescripcionEntrada(e) }}</span>
+        <span class="precio">{{ e.precio / 100 | number:'1.2-2' }}€</span>
+      </div>
+      <div class="total">Total: {{ totalPrecio / 100 | number:'1.2-2' }}€</div>
+      <button class="btn-primary" (click)="confirmarReserva()" [disabled]="reservando">
+        {{ reservando ? 'Reservando...' : 'Confirmar y pagar' }}
+      </button>
+    </div>
+
+    <div class="separator-line" *ngIf="seleccionadas.length > 0"></div>
+
+    <div *ngIf="tieneAsientos" class="mapa-section">
+      <h2>Mapa de asientos</h2>
+      <div class="escenario-label">ESCENARIO</div>
+      <div class="mapa">
+        <div *ngFor="let fila of filas" class="fila">
+          <span class="fila-num">FILA {{ fila }}</span>
+          <button
+            *ngFor="let e of getEntradasFila(fila)"
+            class="asiento"
+            [class.disponible]="e.estado === 'DISPONIBLE'"
+            [class.reservada]="e.estado === 'RESERVADA'"
+            [class.vendida]="e.estado === 'VENDIDA'"
+            [class.seleccionada]="isSeleccionada(e)"
+            [disabled]="e.estado !== 'DISPONIBLE'"
+            (click)="toggleSeleccion(e)"
+            [title]="getDescripcionEntrada(e) + ' · ' + (e.precio / 100 | number:'1.2-2') + '€'"
+          >
+            {{ e.columna }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="separator-line" *ngIf="tieneAsientos && tieneZonas"></div>
+
+    <div *ngIf="tieneZonas" class="zonas-section">
+      <h2>Sectores por Zona</h2>
+      <div class="zonas-grid">
+        <div *ngFor="let zona of zonas" class="zona-card">
+          <div class="zona-label">Zona {{ zona.zona }}</div>
+          <div class="zona-entradas">
+            <button
+              *ngFor="let e of getEntradasZona(zona.zona)"
+              class="asiento"
+              [class.disponible]="e.estado === 'DISPONIBLE'"
+              [class.reservada]="e.estado === 'RESERVADA'"
+              [class.vendida]="e.estado === 'VENDIDA'"
+              [class.seleccionada]="isSeleccionada(e)"
+              [disabled]="e.estado !== 'DISPONIBLE'"
+              (click)="toggleSeleccion(e)"
+              [title]="'Entrada General · Zona ' + e.zona"
+            >
+              #{{ e.id }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

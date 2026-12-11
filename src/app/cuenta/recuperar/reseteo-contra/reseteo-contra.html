@@ -1,0 +1,37 @@
+<div class="auth-page">
+    <div class="auth-card">
+    <div class="logo"></div>
+    <h1>Nueva contraseña</h1>
+    <p class="subtitle">Elige una contraseña segura para tu cuenta</p>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">
+        {{ success }} <a routerLink="/cuenta/login">Ir al inicio →</a>
+    </div>
+
+    <form *ngIf="!success" (ngSubmit)="onSubmit()">
+        <div class="field">
+        <label>Nueva contraseña</label>
+        <input 
+            [type]="showPwd ? 'text' : 'password'" 
+            [(ngModel)]="newPassword" 
+            name="pwd" 
+            required 
+            placeholder="Mínimo 8 caracteres" 
+        />
+        <button type="button" class="toggle-pwd" (click)="showPwd = !showPwd">
+            {{ showPwd ? 'Ocultar' : 'Mostrar' }}
+        </button>
+        </div>
+        <div class="pwd-requirements">
+        <div [class]="newPassword.length >= 8 ? 'req ok' : 'req'">✓ Mínimo 8 caracteres</div>
+        <div [class]="/[A-Z]/.test(newPassword) ? 'req ok' : 'req'">✓ Una mayúscula</div>
+        <div [class]="/[0-9]/.test(newPassword) ? 'req ok' : 'req'">✓ Un número</div>
+        <div [class]="/[!@#$%^&*]/.test(newPassword) ? 'req ok' : 'req'">✓ Un carácter especial</div>
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="loading">
+        {{ loading ? 'Guardando...' : 'Cambiar contraseña' }}
+        </button>
+    </form>
+    </div>
+</div>

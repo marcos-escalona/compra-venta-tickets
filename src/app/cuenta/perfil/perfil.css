@@ -1,0 +1,151 @@
+.perfil-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+.perfil-card {
+  background-color: #2d2d2d;
+  border-radius: 8px;
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+  color: white;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.avatar {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 28px;
+  color: #f0c060;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background-color: #444444;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.info-label {
+  color: #bbbbbb;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.badge.active {
+  background-color: #008000;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.btn-secondary {
+  background-color: #444444;
+  border: none;
+  border-radius: 4px;
+  padding: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #555555;
+}
+
+.btn-danger {
+  background-color: #cc0000;
+  border: none;
+  border-radius: 4px;
+  padding: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #ff3333;
+}
+
+.btn-danger:disabled {
+  background-color: #555555;
+  color: #888888;
+  cursor: not-allowed;
+}
+
+.confirm-box {
+  background-color: #444444;
+  border-radius: 4px;
+  padding: 15px;
+  text-align: left;
+}
+
+.confirm-box p {
+  color: white;
+  font-size: 14px;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.back-link {
+  display: block;
+  margin-top: 30px;
+  color: #bbbbbb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: #f0c060;
+  text-decoration: underline;
+}
+
+.alert {
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.alert-error {
+  background-color: #cc0000;
+  color: white;
+}
+
+.alert-success {
+  background-color: #008000;
+  color: white;
+}

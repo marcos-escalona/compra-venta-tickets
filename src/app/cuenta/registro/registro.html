@@ -1,0 +1,71 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="logo"></div>
+    <h1>Crear cuenta</h1>
+    <p class="subtitle">Regístrate para empezar en ESI Entradas</p>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+    <form *ngIf="!success" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="prueba@gmail.com"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="pwd1">Contraseña</label>
+        <input
+          id="pwd1"
+          [type]="showPwd1 ? 'text' : 'password'"
+          [(ngModel)]="pwd1"
+          name="pwd1"
+          placeholder="Mínimo 8 caracteres"
+          required
+        />
+        <button type="button" class="toggle-pwd" (click)="showPwd1 = !showPwd1">
+          {{ showPwd1 ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="pwd2">Confirmar contraseña</label>
+        <input
+          id="pwd2"
+          [type]="showPwd2 ? 'text' : 'password'"
+          [(ngModel)]="pwd2"
+          name="pwd2"
+          placeholder="Repite la contraseña"
+          required
+        />
+        <button type="button" class="toggle-pwd" (click)="showPwd2 = !showPwd2">
+          {{ showPwd2 ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </div>
+
+      <div class="pwd-requirements">
+        <div [class]="pwd1.length >= 8 ? 'req ok' : 'req'">✓ Mínimo 8 caracteres</div>
+        <div [class]="hasUpper ? 'req ok' : 'req'">✓ Una mayúscula</div>
+        <div [class]="hasNumber ? 'req ok' : 'req'">✓ Un número</div>
+        <div [class]="hasSpecial ? 'req ok' : 'req'">✓ Un carácter especial (!@#$%^&*)</div>
+        <div [class]="pwd1 === pwd2 && pwd2 ? 'req ok' : 'req'">✓ Las contraseñas coinciden</div>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="loading || !pwd1 || !pwd2 || pwd1 !== pwd2 || pwd1.length < 8">
+        <span *ngIf="!loading">Registrarme</span>
+        <span *ngIf="loading">Registrando...</span>
+      </button>
+    </form>
+
+    <p class="switch-auth">
+      ¿Ya tienes cuenta? <a routerLink="/cuenta/login">Inicia sesión</a>
+    </p>
+  </div>
+</div>

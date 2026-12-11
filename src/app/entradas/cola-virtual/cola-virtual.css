@@ -1,0 +1,149 @@
+.cola-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+.cola-card {
+  background: #2d2d2d;
+  border-radius: 8px;
+  padding: 36px 30px;
+  width: 100%;
+  max-width: 400px;
+  color: white;
+  text-align: center;
+}
+
+.cola-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+h1 {
+  color: #f0c060;
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.alert {
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.alert-error { background: #cc0000; color: white; }
+
+.info-text {
+  color: #bbb;
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Turno activo */
+.turno-activo {
+  background: #1a3a1a;
+  border: 1px solid #4caf50;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.check-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.turno-activo h2 {
+  color: #4caf50;
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.turno-activo p {
+  color: #bbb;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+/* Posición en cola */
+.esperando {
+  margin-bottom: 16px;
+}
+
+.posicion-badge {
+  width: 80px;
+  height: 80px;
+  background: #f0c060;
+  color: #1a1a1a;
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+}
+
+.posicion-label {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.progreso {
+  height: 6px;
+  background: #444;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.progreso-barra {
+  height: 100%;
+  background: #f0c060;
+  transition: width 1s ease;
+}
+
+.sin-cola {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Botones */
+.btn-primary {
+  width: 100%;
+  background: #f0c060;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 4px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.btn-primary:hover { background: #e4af44; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-secundario {
+  width: 100%;
+  background: none;
+  border: 1px solid #555;
+  color: #aaa;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-secundario:hover { border-color: #888; color: white; }

@@ -1,0 +1,186 @@
+.pago-page {
+  min-height: 100vh;
+  padding: 30px 20px 60px;
+  font-family: sans-serif;
+  color: white;
+}
+
+.pago-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto 28px;
+}
+
+.pago-header h1 {
+  font-size: 1.6rem;
+  color: #f0c060;
+  margin: 0;
+}
+
+.btn-back {
+  background: none;
+  border: 1px solid #555;
+  color: #aaa;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-back:hover { border-color: #f0c060; color: #f0c060; }
+
+.alert {
+  max-width: 900px;
+  margin: 0 auto 16px;
+  padding: 10px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 14px;
+}
+.alert-error   { background: #cc0000; color: white; }
+.alert-success { background: #008000; color: white; }
+
+/* Layout */
+.pago-layout {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  .pago-layout { grid-template-columns: 1fr; }
+}
+
+/* Resumen */
+.resumen-card {
+  background: #2d2d2d;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.resumen-card h2 {
+  color: #f0c060;
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+.espectaculo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.artista-nombre {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.espectaculo-detalle {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.separator {
+  height: 1px;
+  background: #444;
+  margin: 12px 0;
+}
+
+.linea-entrada {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #ddd;
+  padding: 6px 0;
+}
+
+.precio { color: #f0c060; font-weight: bold; }
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.total-precio { color: #f0c060; }
+
+/* Pago */
+.pago-card {
+  background: #2d2d2d;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.pago-card h2 {
+  color: #f0c060;
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.pago-info {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 20px;
+}
+
+.stripe-loading {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #bbb;
+}
+
+.stripe-field {
+  background: #444;
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stripe-error {
+  color: #ff5252;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: #f0c060;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 4px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.btn-primary:hover { background: #e4af44; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.aviso {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}

@@ -1,0 +1,44 @@
+<div class="cola-page">
+  <div class="cola-card">
+    <div class="cola-icon">⏳</div>
+    <h1>Cola virtual</h1>
+    <p class="subtitle" *ngIf="espectaculo">{{ espectaculo.artista }} · {{ espectaculo.fecha | date: 'dd MMM yyyy' }}</p>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+    <ng-container *ngIf="!entrado">
+      <p class="info-text">
+        Hay mucha demanda para este espectáculo. Entra en la cola virtual y te avisaremos cuando sea tu turno.
+      </p>
+      <button class="btn-primary" (click)="entrarCola()" [disabled]="loading">
+        {{ loading ? 'Entrando en cola...' : 'Entrar en cola' }}
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="entrado">
+      <div *ngIf="posicion === 0" class="turno-activo">
+        <div class="check-icon">✅</div>
+        <h2>¡Es tu turno!</h2>
+        <p>Tienes <strong>5 minutos</strong> para completar la compra.</p>
+        <button class="btn-primary" (click)="irASeleccion()">Seleccionar entradas</button>
+      </div>
+
+      <!-- Esperando -->
+      <div *ngIf="posicion !== null && posicion > 0" class="esperando">
+        <div class="posicion-badge">{{ posicion }}</div>
+        <p class="posicion-label">personas delante de ti</p>
+        <p class="info-text">La página se actualiza automáticamente cada 15 segundos.</p>
+        <div class="progreso">
+          <div class="progreso-barra" [style.width.%]="progresoPorc"></div>
+        </div>
+      </div>
+
+      <!-- No encontrado -->
+      <div *ngIf="posicion === null" class="sin-cola">
+        <p>No estás en la cola. Inténtalo de nuevo.</p>
+      </div>
+
+      <button class="btn-secundario" (click)="salirCola()">Salir de la cola</button>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="auth-page">
+    <div class="auth-card">
+    <div class="logo"></div>
+    <h1>Recupera tu contraseña</h1>
+    <p class="subtitle">Te enviaremos un correo con instrucciones para crear una nueva contraseña</p>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+    <form *ngIf="!success" (ngSubmit)="onSubmit()">
+        <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input
+            id="email"
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="prueba@gmail.com"
+            required
+        />
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="loading">
+        {{ loading ? 'Mensaje enviado' : 'Aceptar' }}
+        </button>
+    </form>
+
+    <p class="switch-auth">
+        <a routerLink="/cuenta/login">Volver al inicio de sesión</a>
+    </p>
+    </div>
+</div>

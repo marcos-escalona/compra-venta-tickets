@@ -1,0 +1,56 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+.auth-card {
+  background-color: #2d2d2d;
+  border-radius: 8px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 420px;
+  color: white;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.logo {
+  font-size: 4rem;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 28px;
+  color: #f0c060;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.message {
+  color: #bbbbbb;
+  margin-bottom: 30px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: #f0c060;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #dfb050;
+}

@@ -1,0 +1,69 @@
+<div class="pago-page">
+  <div class="pago-header">
+    <button class="btn-back" (click)="volver()">← Volver</button>
+    <h1>Confirmar pago</h1>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+  <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+  <div class="pago-layout">
+    <div class="resumen-card">
+      <h2>Resumen del pedido</h2>
+      <div *ngIf="espectaculo" class="espectaculo-info">
+        <span class="artista-nombre">{{ espectaculo.artista }}</span>
+        <span class="espectaculo-detalle">{{ espectaculo.fecha | date: 'dd MMM yyyy · HH:mm' }}h</span>
+        <span class="espectaculo-detalle">📍 {{ espectaculo.escenario }}</span>
+      </div>
+      <div class="separator"></div>
+      <div class="linea-entrada" *ngFor="let e of entradas">
+        <span>{{ getDescripcion(e) }}</span>
+        <span class="precio">{{ e.precio / 100 | number:'1.2-2' }}€</span>
+      </div>
+      <div class="separator"></div>
+      <div class="total-row">
+        <span>Total</span>
+        <span class="total-precio">{{ totalPrecio / 100 | number:'1.2-2' }}€</span>
+      </div>
+    </div>
+
+    <!-- Formulario de pago -->
+    <div class="pago-card">
+      <h2>Datos de pago</h2>
+      <p class="pago-info">Pasarela segura con <strong>Stripe</strong></p>
+
+      <div *ngIf="!stripeReady" class="stripe-loading">Cargando pasarela de pago...</div>
+
+      <div [hidden]="!stripeReady">
+        <div class="field">
+          <label>Número de tarjeta</label>
+          <div id="card-number-element" class="stripe-field"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Caducidad</label>
+            <div id="card-expiry-element" class="stripe-field"></div>
+          </div>
+          <div class="field">
+            <label>CVC</label>
+            <div id="card-cvc-element" class="stripe-field"></div>
+          </div>
+        </div>
+        <div *ngIf="stripeError" class="stripe-error">{{ stripeError }}</div>
+      </div>
+
+      <button
+        class="btn-primary"
+        (click)="pagar()"
+        [disabled]="pagando || !stripeReady"
+      >
+        <span *ngIf="!pagando">Pagar {{ totalPrecio / 100 | number:'1.2-2' }}€</span>
+        <span *ngIf="pagando">Procesando pago...</span>
+      </button>
+
+      <p class="aviso">
+        Pago seguro. Las entradas se reservan 10 minutos mientras completas el proceso.
+      </p>
+    </div>
+  </div>
+</div>

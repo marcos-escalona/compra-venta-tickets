@@ -1,0 +1,32 @@
+<div class="perfil-page">
+  <div class="perfil-card">
+    <h1>Mi Perfil</h1>
+
+    <div class="info-item">
+      <span class="info-label">Estado</span>
+      <span class="badge active">Activa</span>
+    </div>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+    <div class="actions">
+      <button class="btn-secondary" (click)="onLogout()">Cerrar sesión</button>
+      <button class="btn-danger" (click)="confirmCancel = true" *ngIf="!confirmCancel">
+        Cancelar cuenta
+      </button>
+
+      <div *ngIf="confirmCancel" class="confirm-box">
+        <p>¿Seguro que quieres eliminar tu cuenta?</p>
+        <div class="confirm-actions">
+          <button class="btn-danger" [disabled]="loading" (click)="onCancelAccount()">
+            {{ loading ? 'Eliminando...' : 'Sí, eliminar cuenta' }}
+          </button>
+          <button class="btn-secondary" (click)="confirmCancel = false">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <a routerLink="/entradas" class="back-link">Volver al menú</a>
+  </div>
+</div>
